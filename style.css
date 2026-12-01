@@ -64,3 +64,11 @@ label small, #draft { display: block; color: #586758; font-weight: 400; }
   .hero-image { object-position: 55% center; }
   .paper { padding: 24px 20px 36px; }
 }
+
+.choices { margin: 24px 0; }
+.choices legend { margin-bottom: 6px; }
+.palettes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 10px; }
+.palette { display: grid; align-content: start; gap: 8px; padding: 10px; border: 1px solid #adb5a6; border-radius: 4px; cursor: pointer; font-size: .9rem; font-weight: 400; }
+.palette:has(input:checked) { outline: 2px solid var(--green); outline-offset: -2px; background: #fffdf8; }
+.swatches { display: flex; height: 28px; }
+.swatches i { flex: 1; }

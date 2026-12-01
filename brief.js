@@ -30,7 +30,7 @@ function saveDraft() {
     answers[field.name] = field.type === 'checkbox' ? field.checked : field.value;
   }
   try {
-    localStorage.setItem(draftKey, JSON.stringify({ step, answers }));
+    localStorage.setItem(draftKey, JSON.stringify({ version: 2, step, answers }));
     draftNote.textContent = 'Черновик сохранён в этом браузере.';
   } catch {
     draftNote.textContent = 'Браузер не сохраняет черновик. Оставьте страницу открытой до отправки.';
@@ -48,7 +48,8 @@ function restoreDraft() {
       else if (field.type === 'radio') field.checked = field.value === value;
       else field.value = value;
     }
-    if (Number.isInteger(saved.step)) step = Math.max(0, Math.min(steps.length - 1, saved.step));
+    // Older drafts keep their answers and start at the new introductory questions.
+    if (saved.version === 2 && Number.isInteger(saved.step)) step = Math.max(0, Math.min(steps.length - 1, saved.step));
     begin.firstChild.textContent = 'Продолжить бриф ';
   } catch {
     // A fresh form also works when storage is unavailable.

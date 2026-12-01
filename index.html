@@ -18,7 +18,7 @@
         <p class="eyebrow">Бриф на сайт студии</p>
         <h1 id="cover-title">Head Spa <i>Sabi</i></h1>
         <div class="opening">
-          <p>Сабина, расскажите о ваших процедурах и о том, как гости записываются в студию. Эти детали помогут нам собрать сайт.</p>
+          <p>Сабина, расскажите, за что гости любят вашу студию и каким вы видите её сайт. Бриф можно заполнить в несколько подходов с одного телефона.</p>
           <button class="primary" id="begin" type="button">Начать бриф <span aria-hidden="true">↗</span></button>
         </div>
       </div>
@@ -27,9 +27,32 @@
       <aside class="rail"><div>RTEM Design</div><p>Head Spa<br><i>Sabi</i></p><img src="./assets/studio.jpg" alt=""></aside>
       <div class="paper">
         <header class="counter"><span>Бриф на сайт</span><span id="progress"></span></header>
-        <progress id="meter" max="5" value="1" aria-label="Прогресс заполнения"></progress>
+        <progress id="meter" max="7" value="1" aria-label="Прогресс заполнения"></progress>
         <form id="brief" action="https://formspree.io/f/mwvrlayb" method="post" novalidate>
           <section class="step">
+            <h2 tabindex="-1">Студия и гости</h2>
+            <label>Как вы пришли к head spa и почему открыли свою студию?<textarea name="История студии" placeholder="Можно в двух-трёх предложениях, как рассказали бы гостю"></textarea></label>
+            <label>Что у вас делают по-своему? За что гости чаще всего благодарят?<textarea name="О студии" placeholder="Например, за определённый приём, атмосферу или внимание к деталям"></textarea></label>
+            <label>Кто приходит к вам сейчас и кого вы хотели бы привлекать чаще?<textarea name="Гости студии" placeholder="С какой целью приходят? Если это разные группы гостей, расскажите о каждой"></textarea></label>
+            <label>Что люди спрашивают до первого визита?<textarea name="Вопросы гостей" placeholder="Можно скопировать пару типичных вопросов из переписки без имён"></textarea></label>
+          </section>
+          <section class="step" hidden>
+            <h2 tabindex="-1">Главная страница</h2>
+            <fieldset class="choices"><legend>Что показать гостю на первом экране?</legend>
+                <label class="option"><input type="radio" name="Первый экран" value="Авторский ритуал"> Авторский ритуал</label>
+                <label class="option"><input type="radio" name="Первый экран" value="Результат процедуры"> Результат процедуры</label>
+                <label class="option"><input type="radio" name="Первый экран" value="Меня как мастера"> Меня как мастера</label>
+                <label class="option"><input type="radio" name="Первый экран" value="Интерьер студии"> Интерьер студии</label>
+                <label class="option"><input type="radio" name="Первый экран" value="Доверяю дизайнеру"> Доверяю дизайнеру</label>
+            </fieldset>
+            <fieldset class="choices"><legend>Какое действие должно быть самым заметным?</legend>
+                <label class="option"><input type="radio" name="Главное действие" value="Записаться"> Записаться</label>
+                <label class="option"><input type="radio" name="Главное действие" value="Выбрать процедуру"> Выбрать процедуру</label>
+                <label class="option"><input type="radio" name="Главное действие" value="Написать в студию"> Написать в студию</label>
+            </fieldset>
+            <label>Что ещё вы хотите видеть на сайте?<small>В плане уже есть услуги и цены, команда, работы до и после, отзывы, контакты и карта. Что из этого стоит вынести на главную?</small><textarea name="Приоритеты сайта" placeholder="Например, показать один подробный отзыв сразу после описания ритуала"></textarea></label>
+          </section>
+          <section class="step" hidden>
             <h2 tabindex="-1">Услуги и цены</h2>
             <fieldset><legend>Как вам удобнее передать прайс?</legend>
               <label class="option"><input type="radio" name="Формат прайса" value="По ссылке" checked> Добавить ссылку</label>
@@ -37,7 +60,22 @@
             </fieldset>
             <label data-price="По ссылке">Ссылка на Booksy или актуальный прайс<input name="Ссылка на прайс" placeholder="booksy.com/…" inputmode="url" required></label>
             <label data-price="Вручную" hidden>Название, цена и длительность каждой процедуры<textarea name="Прайс" placeholder="Одна процедура на строку, цена в £ и время в минутах" required disabled></textarea></label>
-            <label>Какую процедуру показать первой?<textarea name="Главная процедура" placeholder="Что в неё входит и за что гости её любят?"></textarea></label>
+            <label>Какую процедуру показать первой и как проходит ваш авторский ритуал?<textarea name="Главная процедура" placeholder="Представьте, что я впервые у вас. Что происходит с момента, когда я вхожу в студию, и до конца визита?"></textarea></label>
+          </section>
+          <section class="step" hidden>
+            <h2 tabindex="-1">Стиль и референсы</h2>
+            <label>Что из презентации хочется перенести на сайт?<textarea name="Направление дизайна" placeholder="Фото, оттенки, шрифты или конкретный экран"></textarea></label>
+            <label>Что вы хотели бы изменить?<textarea name="Пожелания по дизайну" placeholder="Какие цвета или решения точно не подходят? Есть ли фирменные оттенки, которые нужно сохранить?"></textarea></label>
+            <label>Какие сайты или Instagram-страницы вам нравятся?<small>Подойдут 2–3 примера из любой сферы. Рядом с каждой ссылкой напишите, что вам понравилось.</small><textarea name="Референсы" placeholder="Первая ссылка — нравится, как снят процесс. Вторая — удобно выбирать процедуры."></textarea></label>
+            <label>С какими студиями в Бристоле вас сравнивают гости?<input name="Местные конкуренты" placeholder="Название или ссылка, если такие студии есть"></label>
+            <fieldset class="choices"><legend>Какая палитра вам ближе?</legend>
+              <div class="palettes">
+                <label class="palette"><span class="swatches" aria-hidden="true"><i style="background:#f4ead8"></i><i style="background:#c9c5a2"></i><i style="background:#717950"></i></span><span><input type="radio" name="Палитра" value="Кремовый и оливковый"> Кремовый и оливковый</span></label>
+                <label class="palette"><span class="swatches" aria-hidden="true"><i style="background:#f9f6f0"></i><i style="background:#dfd9d1"></i><i style="background:#a49e97"></i></span><span><input type="radio" name="Палитра" value="Светлая нейтральная"> Светлая нейтральная</span></label>
+                <label class="palette"><span class="swatches" aria-hidden="true"><i style="background:#263833"></i><i style="background:#52403d"></i><i style="background:#ab8c71"></i></span><span><input type="radio" name="Палитра" value="Глубокая тёмная"> Глубокая тёмная</span></label>
+              </div>
+              <label class="option"><input type="radio" name="Палитра" value="Доверяю дизайнеру"> Доверяю дизайнеру</label>
+            </fieldset>
           </section>
           <section class="step" hidden>
             <h2 tabindex="-1">Мастера и расписание</h2>
@@ -52,17 +90,19 @@
             <label>Что гость должен получить после записи и после визита?<textarea name="Сообщения гостям" placeholder="Можно вставить сообщения, которые вы сейчас отправляете вручную"></textarea></label>
           </section>
           <section class="step" hidden>
-            <h2 tabindex="-1">Стиль сайта</h2>
-            <label>Что из презентации хочется перенести на сайт?<textarea name="Направление дизайна" placeholder="Фото, оттенки, шрифты или конкретный экран"></textarea></label>
-            <label>Что вы хотели бы изменить?<textarea name="Пожелания по дизайну" placeholder="Что не подходит студии? Если есть примеры, добавьте ссылки"></textarea></label>
-            <label>Как вы описали бы атмосферу студии новому гостю?<textarea name="О студии" placeholder="Пары предложений своими словами достаточно"></textarea></label>
-          </section>
-          <section class="step" hidden>
-            <h2 tabindex="-1">Фото и материалы</h2>
-            <label>Где взять фото и логотип студии?<input name="Материалы" placeholder="Ссылка на папку с материалами" inputmode="url"></label>
+            <h2 tabindex="-1">Материалы и контакты</h2>
+            <label>Где взять логотип и фото, которые можно опубликовать?<input name="Материалы" placeholder="Ссылка на папку с фото студии, команды и работ до и после" inputmode="url"></label>
             <label class="option"><input type="checkbox" name="Материалы позже" value="Пришлю позже"> Пришлю материалы позже</label>
             <label>Instagram и Google Maps<textarea name="Ссылки студии" placeholder="Добавьте ссылки на страницы студии"></textarea></label>
             <label>Контакты для сайта<small>Head Spa Sabi, Bristol. Какие телефон, адрес и почту показывать гостям?</small><textarea name="Публичные контакты" placeholder="Можно написать «как в договоре» или указать другие контакты"></textarea></label>
+            <label>Какие отзывы лучше всего передают впечатление гостей?<textarea name="Отзывы для сайта" placeholder="Ссылки или тексты 2–3 отзывов, которые можно разместить"></textarea></label>
+            <label>Как найти вход в студию?<input name="Как добраться" placeholder="Ориентир, этаж, где припарковаться"></label>
+            <fieldset class="choices"><legend>Как гостю лучше связаться с вами перед визитом?</legend>
+                <label class="option"><input type="radio" name="Канал связи" value="WhatsApp"> WhatsApp</label>
+                <label class="option"><input type="radio" name="Канал связи" value="Instagram"> Instagram</label>
+                <label class="option"><input type="radio" name="Канал связи" value="Телефон"> Телефон</label>
+                <label class="option"><input type="radio" name="Канал связи" value="Email"> Email</label>
+            </fieldset>
           </section>
           <input type="hidden" name="subject" value="Head Spa Sabi — заполненный бриф">
           <label hidden>Оставьте пустым<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
