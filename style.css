@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light;
+  --paper: #f5f1e9;
+  --ink: #19251c;
+  --green: #324a36;
+  --lime: #d5eaa9;
+  font: 17px/1.5 "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+[hidden] { display: none !important; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #819948; outline-offset: 3px; }
+.cover { position: relative; isolation: isolate; background: var(--green); color: white; padding: clamp(22px,5vw,76px); min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 9rem; }
+.hero-image, .cover::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-image { object-fit: cover; object-position: 55% 45%; z-index: -2; }
+.cover::after { content: ""; background: linear-gradient(180deg,rgba(15,30,16,.37),transparent 36%,rgba(11,24,15,.84)); z-index: -1; }
+.top, .opening, .counter, .controls { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.top { font-size: .88rem; }
+.top span:first-child { background: var(--paper); color: var(--ink); padding: 8px 14px; border-radius: 3px; }
+.eyebrow, .counter { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+h1, h2, .rail p { font-weight: 400; letter-spacing: -.065em; line-height: .95; }
+h1 { font-size: clamp(4rem,10.7vw,11.5rem); margin: 16px 0 26px; }
+h1 i, .rail i { color: var(--lime); font-family: Georgia, serif; font-weight: 400; }
+.opening { border-top: 1px solid #ffffff68; padding-top: 22px; }
+.opening p { max-width: 540px; text-wrap: pretty; }
+.primary { display: inline-flex; justify-content: space-between; align-items: center; gap: 28px; border: none; border-radius: 3px; min-height: 50px; padding: 12px 22px; background: var(--lime); color: var(--ink); font-weight: 600; }
+#editor { display: grid; grid-template-columns: minmax(240px, .72fr) minmax(0,1.4fr); min-height: 100svh; }
+.rail { position: relative; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; isolation: isolate; background: var(--green); color: #fff; padding: 42px; }
+.rail img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; filter: brightness(.54); }
+.rail p { font-size: clamp(54px,6vw,110px); }
+.paper { width: 100%; max-width: 860px; margin: auto; padding: clamp(25px,5vw,72px); }
+.counter { color: #4b584b; }
+progress { width: 100%; height: 3px; appearance: none; border: none; background: #d3d6c8; margin: 12px 0 34px; }
+progress::-webkit-progress-bar { background: #d3d6c8; }
+progress::-webkit-progress-value { background: var(--green); }
+progress::-moz-progress-bar { background: var(--green); }
+h2 { font-size: clamp(40px,4.8vw,82px); margin: 0 0 34px; }
+label, legend { font-weight: 550; }
+.step > label { display: block; margin: 22px 0; }
+input:not([type=checkbox],[type=radio],[type=hidden]), textarea { display: block; width: 100%; padding: 13px; margin-top: 8px; border: 1px solid #aab3a3; background: #fcfaf6; border-radius: 4px; color: var(--ink); font-weight: 400; }
+textarea { min-height: 84px; resize: vertical; }
+input::placeholder, textarea::placeholder { color: #687265; }
+fieldset { border: 0; padding: 0; margin: 0; }
+.option { display: inline-flex; align-items: center; min-height: 44px; padding-right: 12px; font-weight: 400; }
+input[type=radio], input[type=checkbox] { accent-color: var(--green); }
+label small, #draft { display: block; color: #586758; font-weight: 400; }
+.controls { border-top: 1px solid #cdd2c5; margin-top: 24px; padding: 18px 0 12px; }
+#back { border: none; background: transparent; min-height: 48px; color: var(--green); }
+#next { background: var(--green); color: white; }
+#error { color: #923c2c; }
+.done { min-height: 100svh; display: grid; align-content: center; gap: 24px; padding: 9vw; color: var(--lime); background: var(--green); }
+.done h2 { margin: 0; }
+.done p { max-width: 480px; }
+@media (max-width: 700px) {
+  #editor { display: block; }
+  .rail { display: none; }
+  .cover { padding: 24px 20px max(30px,env(safe-area-inset-bottom)); }
+  .opening { display: grid; gap: 20px; }
+  .opening .primary { justify-self: start; }
+  .hero-image { object-position: 55% center; }
+  .paper { padding: 24px 20px 36px; }
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#324234">
+  <title>Head Spa Sabi · Бриф на сайт</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./brief.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="cover" id="cover" aria-labelledby="cover-title">
+      <img src="./assets/ritual.jpg" alt="" class="hero-image" fetchpriority="high">
+      <div class="top"><span>RTEM Design</span><span>Bristol, UK</span></div>
+      <div class="intro">
+        <p class="eyebrow">Бриф на сайт студии</p>
+        <h1 id="cover-title">Head Spa <i>Sabi</i></h1>
+        <div class="opening">
+          <p>Сабина, расскажите о ваших процедурах и о том, как гости записываются в студию. Эти детали помогут нам собрать сайт.</p>
+          <button class="primary" id="begin" type="button">Начать бриф <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+    <section id="editor" hidden>
+      <aside class="rail"><div>RTEM Design</div><p>Head Spa<br><i>Sabi</i></p><img src="./assets/studio.jpg" alt=""></aside>
+      <div class="paper">
+        <header class="counter"><span>Бриф на сайт</span><span id="progress"></span></header>
+        <progress id="meter" max="5" value="1" aria-label="Прогресс заполнения"></progress>
+        <form id="brief" action="https://formspree.io/f/mwvrlayb" method="post" novalidate>
+          <section class="step">
+            <h2 tabindex="-1">Услуги и цены</h2>
+            <fieldset><legend>Как вам удобнее передать прайс?</legend>
+              <label class="option"><input type="radio" name="Формат прайса" value="По ссылке" checked> Добавить ссылку</label>
+              <label class="option"><input type="radio" name="Формат прайса" value="Вручную"> Ввести вручную</label>
+            </fieldset>
+            <label data-price="По ссылке">Ссылка на Booksy или актуальный прайс<input name="Ссылка на прайс" placeholder="booksy.com/…" inputmode="url" required></label>
+            <label data-price="Вручную" hidden>Название, цена и длительность каждой процедуры<textarea name="Прайс" placeholder="Одна процедура на строку, цена в £ и время в минутах" required disabled></textarea></label>
+            <label>Какую процедуру показать первой?<textarea name="Главная процедура" placeholder="Что в неё входит и за что гости её любят?"></textarea></label>
+          </section>
+          <section class="step" hidden>
+            <h2 tabindex="-1">Мастера и расписание</h2>
+            <label>Кто работает в студии и какие процедуры проводит?<textarea name="Команда" placeholder="Имена для сайта, специализация и процедуры каждого мастера"></textarea></label>
+            <label>В какие дни и часы можно записаться?<textarea name="Расписание" placeholder="Если у мастеров разный график, укажите это здесь"></textarea></label>
+            <label>Сколько времени оставлять между визитами?<input name="Перерыв между визитами" placeholder="Например, 15 минут"></label>
+          </section>
+          <section class="step" hidden>
+            <h2 tabindex="-1">Онлайн-запись</h2>
+            <label>Как вы сверяете свободное время с Booksy?<textarea name="Запись и Booksy" placeholder="Где вы смотрите, свободен ли мастер? Кто подтверждает запись?"></textarea></label>
+            <label>Какие у студии правила отмены и переноса?<textarea name="Правила записи" placeholder="За сколько часов можно отменить визит? Нужна ли предоплата?"></textarea></label>
+            <label>Что гость должен получить после записи и после визита?<textarea name="Сообщения гостям" placeholder="Можно вставить сообщения, которые вы сейчас отправляете вручную"></textarea></label>
+          </section>
+          <section class="step" hidden>
+            <h2 tabindex="-1">Стиль сайта</h2>
+            <label>Что из презентации хочется перенести на сайт?<textarea name="Направление дизайна" placeholder="Фото, оттенки, шрифты или конкретный экран"></textarea></label>
+            <label>Что вы хотели бы изменить?<textarea name="Пожелания по дизайну" placeholder="Что не подходит студии? Если есть примеры, добавьте ссылки"></textarea></label>
+            <label>Как вы описали бы атмосферу студии новому гостю?<textarea name="О студии" placeholder="Пары предложений своими словами достаточно"></textarea></label>
+          </section>
+          <section class="step" hidden>
+            <h2 tabindex="-1">Фото и материалы</h2>
+            <label>Где взять фото и логотип студии?<input name="Материалы" placeholder="Ссылка на папку с материалами" inputmode="url"></label>
+            <label class="option"><input type="checkbox" name="Материалы позже" value="Пришлю позже"> Пришлю материалы позже</label>
+            <label>Instagram и Google Maps<textarea name="Ссылки студии" placeholder="Добавьте ссылки на страницы студии"></textarea></label>
+            <label>Контакты для сайта<small>Head Spa Sabi, Bristol. Какие телефон, адрес и почту показывать гостям?</small><textarea name="Публичные контакты" placeholder="Можно написать «как в договоре» или указать другие контакты"></textarea></label>
+          </section>
+          <input type="hidden" name="subject" value="Head Spa Sabi — заполненный бриф">
+          <label hidden>Оставьте пустым<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          <p role="alert" id="error"></p>
+          <div class="controls"><button id="back" type="button">← Назад</button><button id="next" class="primary" type="submit">Далее →</button></div>
+          <small id="draft"></small>
+        </form>
+      </div>
+    </section>
+    <section class="done" id="done" hidden><p class="eyebrow">Head Spa Sabi</p><h2 tabindex="-1">Спасибо, Сабина!</h2><p>Бриф отправлен Артёму. Если понадобятся детали, он напишет вам в WhatsApp.</p></section>
+    <noscript>Чтобы заполнить бриф, включите JavaScript в браузере.</noscript>
+  </main>
+</body>
+</html>
